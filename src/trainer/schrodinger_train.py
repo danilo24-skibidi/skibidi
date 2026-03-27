@@ -136,6 +136,10 @@ def train(model, N_f=7000, N_b=500, N_0=500):
     ex = str(eq_params.get("example", "")).lower()
 
     # optimizer
+
+    for param in model.hidden.parameters():
+        param.requires_grad = False
+
     lr = float(args.get("lr", 1e-3))
     opt = Adam(filter(lambda p: p.requires_grad, model.parameters()), lr=lr)
     mse = MSELoss()
