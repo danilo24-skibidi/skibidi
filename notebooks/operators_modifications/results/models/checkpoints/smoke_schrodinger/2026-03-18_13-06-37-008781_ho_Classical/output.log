@@ -1,0 +1,148 @@
+checkpoint path: self.log_path='./results/models/checkpoints/smoke_schrodinger\\2026-03-18_13-06-37-008781_ho_Classical'
+It: 1, Loss: 2.704e+02, Loss_res: 5.483e+01,  Loss_bcs: 9.430e-01, Loss_ut_ics: 6.188e-01, Loss_norm: 2.902e+01, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 1.353e+00, lr: 1.000e-03, Time: 2.00e-02
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 100, Loss: 2.206e+00, Loss_res: 1.743e-01,  Loss_bcs: 5.774e-03, Loss_ut_ics: 6.734e-03, Loss_norm: 5.556e-03, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 3.263e-01, lr: 1.000e-03, Time: 1.93e+00
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 200, Loss: 4.000e-01, Loss_res: 4.372e-02,  Loss_bcs: 1.006e-03, Loss_ut_ics: 1.181e-03, Loss_norm: 1.041e-03, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 1.676e-01, lr: 1.000e-03, Time: 3.80e+00
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 300, Loss: 1.263e-01, Loss_res: 2.154e-02,  Loss_bcs: 8.554e-05, Loss_ut_ics: 3.474e-04, Loss_norm: 4.727e-04, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 9.996e-02, lr: 1.000e-03, Time: 5.73e+00
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 400, Loss: 8.680e-02, Loss_res: 1.417e-02,  Loss_bcs: 5.053e-05, Loss_ut_ics: 2.409e-04, Loss_norm: 3.162e-04, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 7.838e-02, lr: 1.000e-03, Time: 7.60e+00
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 500, Loss: 5.927e-02, Loss_res: 6.860e-03,  Loss_bcs: 5.584e-05, Loss_ut_ics: 1.742e-04, Loss_norm: 8.978e-05, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 6.598e-02, lr: 1.000e-03, Time: 9.43e+00
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 600, Loss: 5.214e-02, Loss_res: 1.183e-02,  Loss_bcs: 5.851e-05, Loss_ut_ics: 1.341e-04, Loss_norm: 3.116e-05, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 5.887e-02, lr: 1.000e-03, Time: 1.13e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 700, Loss: 4.230e-02, Loss_res: 5.686e-03,  Loss_bcs: 6.271e-05, Loss_ut_ics: 1.215e-04, Loss_norm: 9.485e-05, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 5.500e-02, lr: 1.000e-03, Time: 1.32e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 800, Loss: 3.475e-02, Loss_res: 7.092e-03,  Loss_bcs: 8.525e-05, Loss_ut_ics: 9.179e-05, Loss_norm: 3.256e-05, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 4.832e-02, lr: 1.000e-03, Time: 1.51e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 900, Loss: 3.035e-02, Loss_res: 4.907e-03,  Loss_bcs: 1.153e-04, Loss_ut_ics: 8.437e-05, Loss_norm: 1.854e-05, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 4.660e-02, lr: 1.000e-03, Time: 1.71e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 1000, Loss: 4.910e-02, Loss_res: 1.219e-02,  Loss_bcs: 1.466e-04, Loss_ut_ics: 1.225e-04, Loss_norm: 8.408e-06, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 5.107e-02, lr: 1.000e-03, Time: 1.90e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 1100, Loss: 2.854e-02, Loss_res: 7.585e-03,  Loss_bcs: 9.598e-05, Loss_ut_ics: 6.948e-05, Loss_norm: 1.649e-05, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 4.409e-02, lr: 1.000e-03, Time: 2.12e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 1200, Loss: 3.453e-02, Loss_res: 7.033e-03,  Loss_bcs: 1.112e-04, Loss_ut_ics: 9.121e-05, Loss_norm: 2.297e-05, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 4.401e-02, lr: 1.000e-03, Time: 2.38e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 1300, Loss: 2.540e-02, Loss_res: 6.433e-03,  Loss_bcs: 7.733e-05, Loss_ut_ics: 6.294e-05, Loss_norm: 2.393e-06, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 4.022e-02, lr: 1.000e-03, Time: 2.60e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 1400, Loss: 3.042e-02, Loss_res: 7.382e-03,  Loss_bcs: 1.029e-04, Loss_ut_ics: 7.644e-05, Loss_norm: 2.115e-06, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 4.249e-02, lr: 1.000e-03, Time: 2.80e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 1500, Loss: 2.176e-02, Loss_res: 4.123e-03,  Loss_bcs: 6.960e-05, Loss_ut_ics: 5.855e-05, Loss_norm: 3.422e-06, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 3.850e-02, lr: 1.000e-03, Time: 3.00e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 1600, Loss: 2.135e-02, Loss_res: 4.985e-03,  Loss_bcs: 6.654e-05, Loss_ut_ics: 5.430e-05, Loss_norm: 5.602e-06, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 3.939e-02, lr: 1.000e-03, Time: 3.19e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 1700, Loss: 2.022e-02, Loss_res: 3.978e-03,  Loss_bcs: 6.228e-05, Loss_ut_ics: 5.391e-05, Loss_norm: 1.540e-06, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 3.676e-02, lr: 1.000e-03, Time: 3.40e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 1800, Loss: 6.045e-02, Loss_res: 1.596e-02,  Loss_bcs: 1.966e-04, Loss_ut_ics: 1.477e-04, Loss_norm: 1.784e-06, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 4.628e-02, lr: 1.000e-03, Time: 3.59e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 1900, Loss: 5.809e-02, Loss_res: 1.178e-02,  Loss_bcs: 2.073e-04, Loss_ut_ics: 1.536e-04, Loss_norm: 2.070e-06, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 4.947e-02, lr: 1.000e-03, Time: 3.79e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 2000, Loss: 2.824e-02, Loss_res: 5.424e-03,  Loss_bcs: 1.124e-04, Loss_ut_ics: 7.562e-05, Loss_norm: 1.673e-05, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 3.863e-02, lr: 1.000e-03, Time: 4.02e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 2100, Loss: 1.796e-02, Loss_res: 3.781e-03,  Loss_bcs: 6.488e-05, Loss_ut_ics: 4.702e-05, Loss_norm: 4.584e-06, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 3.700e-02, lr: 1.000e-03, Time: 4.23e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 2200, Loss: 2.114e-02, Loss_res: 5.571e-03,  Loss_bcs: 7.035e-05, Loss_ut_ics: 5.160e-05, Loss_norm: 1.912e-05, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 3.397e-02, lr: 1.000e-03, Time: 4.45e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 1, Loss: 1.301e-02, Loss_res: 3.167e-03,  Loss_bcs: 4.419e-05, Loss_ut_ics: 3.267e-05, Loss_norm: 8.548e-07, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 1.359e+00, lr: 1.000e-03, Time: 4.00e-02
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 100, Loss: 1.269e-02, Loss_res: 2.554e-03,  Loss_bcs: 2.002e-05, Loss_ut_ics: 3.372e-05, Loss_norm: 9.616e-07, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 3.300e-02, lr: 1.000e-03, Time: 2.78e+00
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 200, Loss: 1.172e-02, Loss_res: 2.889e-03,  Loss_bcs: 2.471e-05, Loss_ut_ics: 2.931e-05, Loss_norm: 8.265e-06, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 3.126e-02, lr: 1.000e-03, Time: 5.61e+00
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 300, Loss: 1.020e-02, Loss_res: 2.402e-03,  Loss_bcs: 2.215e-05, Loss_ut_ics: 2.591e-05, Loss_norm: 5.762e-06, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 2.965e-02, lr: 1.000e-03, Time: 8.25e+00
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 400, Loss: 9.677e-03, Loss_res: 2.510e-03,  Loss_bcs: 2.370e-05, Loss_ut_ics: 2.380e-05, Loss_norm: 3.195e-06, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 2.821e-02, lr: 1.000e-03, Time: 1.09e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 500, Loss: 3.326e-02, Loss_res: 7.841e-03,  Loss_bcs: 1.166e-04, Loss_ut_ics: 8.435e-05, Loss_norm: 1.730e-06, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 4.123e-02, lr: 1.000e-03, Time: 1.35e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 600, Loss: 1.249e-02, Loss_res: 3.070e-03,  Loss_bcs: 3.898e-05, Loss_ut_ics: 3.127e-05, Loss_norm: 1.617e-06, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 2.817e-02, lr: 1.000e-03, Time: 1.62e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 700, Loss: 6.828e-03, Loss_res: 1.965e-03,  Loss_bcs: 1.734e-05, Loss_ut_ics: 1.615e-05, Loss_norm: 2.685e-06, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 2.413e-02, lr: 1.000e-03, Time: 1.91e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 800, Loss: 9.641e-03, Loss_res: 2.646e-03,  Loss_bcs: 3.580e-05, Loss_ut_ics: 2.319e-05, Loss_norm: 3.431e-06, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 2.535e-02, lr: 1.000e-03, Time: 2.24e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 900, Loss: 5.184e-03, Loss_res: 1.518e-03,  Loss_bcs: 1.383e-05, Loss_ut_ics: 1.217e-05, Loss_norm: 8.822e-07, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 2.152e-02, lr: 1.000e-03, Time: 2.51e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 1000, Loss: 4.426e-03, Loss_res: 1.325e-03,  Loss_bcs: 1.216e-05, Loss_ut_ics: 1.028e-05, Loss_norm: 3.646e-06, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 2.075e-02, lr: 1.000e-03, Time: 2.90e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 1100, Loss: 1.431e-02, Loss_res: 3.297e-03,  Loss_bcs: 4.249e-05, Loss_ut_ics: 3.647e-05, Loss_norm: 2.761e-05, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 1.994e-02, lr: 1.000e-03, Time: 3.29e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 1200, Loss: 4.089e-03, Loss_res: 1.125e-03,  Loss_bcs: 1.134e-05, Loss_ut_ics: 9.841e-06, Loss_norm: 2.123e-07, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 1.828e-02, lr: 1.000e-03, Time: 3.66e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 1300, Loss: 2.766e-03, Loss_res: 8.250e-04,  Loss_bcs: 5.497e-06, Loss_ut_ics: 6.447e-06, Loss_norm: 1.505e-06, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 1.701e-02, lr: 1.000e-03, Time: 4.01e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 1400, Loss: 1.217e-02, Loss_res: 2.828e-03,  Loss_bcs: 3.732e-05, Loss_ut_ics: 3.100e-05, Loss_norm: 2.252e-06, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 2.243e-02, lr: 1.000e-03, Time: 4.61e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 1500, Loss: 2.680e-03, Loss_res: 8.093e-04,  Loss_bcs: 4.954e-06, Loss_ut_ics: 6.214e-06, Loss_norm: 1.584e-06, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 1.515e-02, lr: 1.000e-03, Time: 4.97e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 1600, Loss: 1.829e-03, Loss_res: 5.973e-04,  Loss_bcs: 2.469e-06, Loss_ut_ics: 4.099e-06, Loss_norm: 1.521e-07, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 1.353e-02, lr: 1.000e-03, Time: 5.28e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 1700, Loss: 1.482e-03, Loss_res: 4.980e-04,  Loss_bcs: 1.544e-06, Loss_ut_ics: 3.273e-06, Loss_norm: 6.495e-07, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 1.277e-02, lr: 1.000e-03, Time: 5.59e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 1800, Loss: 1.389e-03, Loss_res: 4.302e-04,  Loss_bcs: 1.347e-06, Loss_ut_ics: 3.190e-06, Loss_norm: 5.471e-07, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 1.205e-02, lr: 1.000e-03, Time: 5.99e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 1900, Loss: 1.232e-03, Loss_res: 4.318e-04,  Loss_bcs: 7.058e-07, Loss_ut_ics: 2.659e-06, Loss_norm: 1.344e-06, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 1.131e-02, lr: 1.000e-03, Time: 6.45e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 2000, Loss: 1.126e-02, Loss_res: 2.656e-03,  Loss_bcs: 4.326e-05, Loss_ut_ics: 2.854e-05, Loss_norm: 1.973e-06, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 2.606e-02, lr: 1.000e-03, Time: 6.79e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 2100, Loss: 1.133e-03, Loss_res: 3.377e-04,  Loss_bcs: 8.512e-07, Loss_ut_ics: 2.648e-06, Loss_norm: 1.621e-07, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 1.028e-02, lr: 1.000e-03, Time: 7.14e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 2200, Loss: 4.702e-03, Loss_res: 1.157e-03,  Loss_bcs: 1.463e-05, Loss_ut_ics: 1.175e-05, Loss_norm: 4.890e-06, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 3.445e-02, lr: 1.000e-03, Time: 7.48e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 2300, Loss: 9.580e-04, Loss_res: 3.058e-04,  Loss_bcs: 3.211e-07, Loss_ut_ics: 2.171e-06, Loss_norm: 4.912e-07, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 8.945e-03, lr: 1.000e-03, Time: 7.80e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 2400, Loss: 7.736e-04, Loss_res: 2.179e-04,  Loss_bcs: 3.396e-07, Loss_ut_ics: 1.848e-06, Loss_norm: 7.588e-07, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 8.445e-03, lr: 1.000e-03, Time: 8.17e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
+It: 2500, Loss: 4.427e-02, Loss_res: 9.633e-03,  Loss_bcs: 1.515e-04, Loss_ut_ics: 1.149e-04, Loss_norm: 1.153e-05, Loss_gauge: 0.000e+00, w_pde: 1.00e+00, L^2_error: 3.639e-02, lr: 1.000e-03, Time: 8.47e+01
+Model state saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model.pth
+Model weights saved to ./results/models/checkpoints/smoke_schrodinger\2026-03-18_13-06-37-008781_ho_Classical\model_weights.pth
