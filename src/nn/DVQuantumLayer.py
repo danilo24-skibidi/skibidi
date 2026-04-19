@@ -128,46 +128,33 @@ class DVQuantumLayer(nn.Module):
         else:
             raise ValueError(f"Unsupported q_ansatz={self.q_ansatz}")
 
-        return [qml.expval(qml.PauliZ(i)) for i in range(self.num_qubits)]
+        # Instead of: return [qml.expval(qml.PauliZ(i)) for i in range(self.num_qubits)]
+        return qml.expval(qml.sum(*[qml.PauliZ(i) for i in range(self.num_qubits)]))
 
     # --------------------------
     # Forward (batcheado si se puede)
     # --------------------------
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        """
-        x: (B, num_qubits)
-        return: (B, num_qubits) expvals
-        """
-        # contador (si lo usas en logs)
         self.shots_done += x.shape[0]
 
-        # -------------------------------
-        # 1) Ruta rápida: broadcasting
-        # -------------------------------
         if self.dv_batching_mode == "broadcast" and (self._broadcast_ok is not False):
             try:
-                res = self.circuit(x)  # <-- batcheo por broadcasting
-
-                # res suele ser list/tuple de largo num_qubits, cada item shape (B,)
-                if isinstance(res, (list, tuple)):
-                    out = torch.stack([r for r in res], dim=1)  # (B, num_qubits)
+                res = self.circuit(x)  # should return a single tensor of shape (B,) or a scalar
+                # Convert to tensor of shape (B, 1)
+                if isinstance(res, torch.Tensor):
+                    out = res.view(-1, 1)  # (B, 1)
                 else:
-                    out = res
-
-                if out.dim() == 1:
-                    out = out.unsqueeze(0)
-
+                    # Fallback for non-tensor (e.g., float)
+                    out = torch.tensor([res], device=x.device, dtype=x.dtype).view(-1, 1)
                 self._broadcast_ok = True
                 return out
-
             except Exception:
-                # si broadcasting no está soportado, caemos al loop
                 self._broadcast_ok = False
 
-        # -------------------------------
-        # 2) Fallback seguro: loop (lento)
-        # -------------------------------
-        return torch.stack([torch.stack(self.circuit(sample)) for sample in x])
+        # Fallback: loop over samples
+        results = [self.circuit(sample.unsqueeze(0)) for sample in x]  # each is scalar or (1,)
+        out = torch.tensor(results, device=x.device, dtype=x.dtype).view(-1, 1)
+        return out
 
 
 

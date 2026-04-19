@@ -84,7 +84,7 @@ class DVPDESolver(nn.Module):
         self.quantum_layer = DVQuantumLayer(self.args).to(self.device)
 
         self.postprocessor = nn.Sequential(
-            nn.Linear(self.num_qubits, hidden),
+            nn.Linear(1, hidden),
             nn.Tanh(),
             nn.Linear(hidden, 2),
         ).to(self.device, dtype=self.dtype)
