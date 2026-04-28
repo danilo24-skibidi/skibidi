@@ -129,7 +129,7 @@ class DVQuantumLayer(nn.Module):
             raise ValueError(f"Unsupported q_ansatz={self.q_ansatz}")
 
         # Instead of: return [qml.expval(qml.PauliZ(i)) for i in range(self.num_qubits)]
-        return qml.expval(qml.sum(*[qml.PauliZ(i) for i in range(self.num_qubits)]))
+        return qml.expval(qml.prod(*[qml.PauliZ(i) for i in range(self.num_qubits)]))
 
     # --------------------------
     # Forward (batcheado si se puede)
