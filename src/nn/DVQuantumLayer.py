@@ -128,8 +128,8 @@ class DVQuantumLayer(nn.Module):
         else:
             raise ValueError(f"Unsupported q_ansatz={self.q_ansatz}")
 
-        # Instead of: return [qml.expval(qml.PauliZ(i)) for i in range(self.num_qubits)]
-        return qml.expval(qml.prod(*[qml.PauliZ(i) for i in range(self.num_qubits)]))
+        obs_list = [qml.Identity(i) - qml.Projector([0], wires=i) for i in range(self.num_qubits)]
+        return [qml.expval(obs) for obs in obs_list]
 
     # --------------------------
     # Forward (batcheado si se puede)
