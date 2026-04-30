@@ -57,6 +57,10 @@ class DVQuantumLayer(nn.Module):
             self.params = nn.Parameter(
                 torch.empty(self.num_quantum_layers, self.num_qubits * 4, dtype=torch.float32)
             )
+        elif self.q_ansatz in ["sim_circ_19_star", "sim_circ_19_modified", "layered_circuit_modified"]:
+            self.params = nn.Parameter(
+                torch.empty(self.num_quantum_layers, self.num_qubits * 4, dtype=torch.float32)
+            )
         elif self.q_ansatz == "sim_circ_5":
             self.params = nn.Parameter(
                 torch.empty(self.num_quantum_layers, (3 * self.num_qubits) * self.num_qubits, dtype=torch.float32)
@@ -91,6 +95,8 @@ class DVQuantumLayer(nn.Module):
             torch.nn.init.xavier_normal_(self.params.view(self.num_quantum_layers, (2 * self.num_qubits - 2)))
         elif self.q_ansatz in ["sim_circ_15", "layered_circuit", "alternating_layer_tdcnot"]:
             torch.nn.init.xavier_normal_(self.params.view(self.num_quantum_layers, self.num_qubits * 4))
+        elif self.q_ansatz in ["sim_circ_19_star", "sim_circ_19_modified", "layered_circuit_modified"]:
+            torch.nn.init.xavier_normal_(self.params.view(self.num_quantum_layers, self.num_qubits * 4))
         elif self.q_ansatz == "sim_circ_19":
             torch.nn.init.xavier_normal_(self.params.view(self.num_quantum_layers, self.num_qubits * 2))
         elif self.q_ansatz == "sim_circ_5":
@@ -113,6 +119,15 @@ class DVQuantumLayer(nn.Module):
         elif self.q_ansatz == "alternating_layer_tdcnot":
             for layer in range(self.num_quantum_layers):
                 self.alternating_layer_tdcnot(self.params[layer])
+        elif self.q_ansatz == "sim_circ_19_modified":
+            for layer in range(self.num_quantum_layers):
+                self.sim_circ_19_modified(self.params[layer])
+        elif self.q_ansatz == "sim_circ_19_star":
+            for layer in range(self.num_quantum_layers):
+                self.sim_circ_19_star(self.params[layer])
+        elif self.q_ansatz == "layered_circuit_modified":
+            for layer in range(self.num_quantum_layers):
+                self.layered_circuit_modified(self.params[layer])
         elif self.q_ansatz == "sim_circ_19":
             for layer in range(self.num_quantum_layers):
                 self.sim_circ_19(self.params[layer])
@@ -287,3 +302,71 @@ class DVQuantumLayer(nn.Module):
 
         qml.Barrier(wires=range(self.num_qubits))
 
+def layered_circuit_modified(self, params):
+    assert params is not None and len(params) == self.num_qubits * 4, "params must be 4*num_qubits"
+    param_idx = 0
+    # Initial rotations (RZ then RX) on each qubit
+    for q in range(self.num_qubits):
+        qml.RX(params[param_idx], wires=q); param_idx += 1
+        qml.RZ(params[param_idx], wires=q); param_idx += 1
+
+    qml.Barrier(wires=range(self.num_qubits))
+
+    # Linear chain of CNOTs (no wrap-around)
+    for q in range(self.num_qubits - 1):
+        qml.CNOT(wires=[q, q + 1])
+
+    qml.Barrier(wires=range(self.num_qubits))
+
+    # Final rotations (RX then RZ) on each qubit
+    for q in range(self.num_qubits):
+        qml.RX(params[param_idx], wires=q); param_idx += 1
+        qml.RZ(params[param_idx], wires=q); param_idx += 1
+
+def sim_circ_19_modified(self, params):
+    # Expects params length = 4 * self.num_qubits
+    pc = 0  # parameter index
+
+    # ----- First rotation block (RX then RZ) -----
+    for i in range(self.num_qubits):
+        qml.RX(params[pc], wires=i); pc += 1
+    for i in range(self.num_qubits):
+        qml.RZ(params[pc], wires=i); pc += 1
+    qml.Barrier(wires=range(self.num_qubits))
+
+    # ----- Entangling gates (ring topology) -----
+    qml.CNOT(wires=[self.num_qubits - 1, 0])            # wrap-around
+    for i in reversed(range(1, self.num_qubits)):
+        qml.CNOT(wires=[i - 1, i])                     # linear chain
+    qml.Barrier(wires=range(self.num_qubits))
+
+    # ----- Second rotation block (additional local rotations) -----
+    for i in range(self.num_qubits):
+        qml.RX(params[pc], wires=i); pc += 1
+    for i in range(self.num_qubits):
+        qml.RZ(params[pc], wires=i); pc += 1
+    qml.Barrier(wires=range(self.num_qubits))
+
+def sim_circ_19_star(self, params):
+    # Expects params length = 4 * self.num_qubits
+    pc = 0  # parameter index
+
+    # ----- First rotation block (RX then RZ) -----
+    for i in range(self.num_qubits):
+        qml.RX(params[pc], wires=i); pc += 1
+    for i in range(self.num_qubits):
+        qml.RZ(params[pc], wires=i); pc += 1
+    qml.Barrier(wires=range(self.num_qubits))
+
+    # ----- Star‑pattern CNOTs: qubit 0 controls every other qubit -----
+    # First qubit is control, target is qubit t (t = 1, 2, ..., num_qubits-1)
+    for target in range(1, self.num_qubits):
+        qml.CNOT(wires=[0, target])
+    qml.Barrier(wires=range(self.num_qubits))
+
+    # ----- Second rotation block (additional local rotations) -----
+    for i in range(self.num_qubits):
+        qml.RX(params[pc], wires=i); pc += 1
+    for i in range(self.num_qubits):
+        qml.RZ(params[pc], wires=i); pc += 1
+    qml.Barrier(wires=range(self.num_qubits))
