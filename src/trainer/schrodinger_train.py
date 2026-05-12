@@ -32,38 +32,66 @@ def _to_device_dtype(*tensors, device, dtype):
     return out
 
 
-def _augment_barrier_focus_points(eq_params, device, dtype, t_f, x_f, focus_frac=0.45, margin_frac=0.30):
+def _augment_harmonic_turning_points(eq_params, device, dtype, t_f, x_f, focus_frac=0.45, margin_frac=0.30):
     """
-    Reemplaza una fracción de puntos de colocation por puntos concentrados
-    alrededor de la barrera: [xc-w/2, xc+w/2] con un margen.
+    Reemplaza una fracción de puntos de colocación por puntos concentrados
+    alrededor de los puntos de retorno del oscilador armónico cuántico:
+    [x_turn_neg - margin, x_turn_neg + margin] y [x_turn_pos - margin, x_turn_pos + margin].
     """
     N = x_f.shape[0]
     n_focus = int(N * focus_frac)
     if n_focus <= 0:
         return t_f, x_f
 
-    x_min = float(eq_params.get("x_min", 0.0))
-    x_max = float(eq_params.get("x_max", 1.0))
-    L = x_max - x_min
+    x_min = float(eq_params.get("x_min", -5.0))
+    x_max = float(eq_params.get("x_max", 5.0))
 
-    xc = float(eq_params.get("x_center", 0.5 * (x_min + x_max)))
-    w = float(eq_params.get("barrier_width", 0.2 * L))
+    # Obtener los puntos de retorno (deben estar en eq_params o calcularse)
+    x_turn_pos = float(eq_params.get("x_turn_pos", None))
+    x_turn_neg = float(eq_params.get("x_turn_neg", None))
 
-    a = xc - 0.5 * w
-    b = xc + 0.5 * w
-    margin = margin_frac * w
+    # Si no se proporcionan, calcularlos a partir de parámetros del oscilador y número cuántico n
+    if x_turn_pos is None or x_turn_neg is None:
+        m = float(eq_params.get("mass", 1.0))
+        omega = float(eq_params.get("omega", 1.0))
+        n = int(eq_params.get("quantum_number", 0))  # nivel de energía: E_n = (n+0.5)*hbar*omega
+        hbar = float(eq_params.get("hbar", 1.0))
+        E_n = (n + 0.5) * hbar * omega
+        x_turn = (2 * E_n / (m * omega ** 2)) ** 0.5
+        x_turn_pos = x_turn
+        x_turn_neg = -x_turn
 
-    lo = max(x_min, a - margin)
-    hi = min(x_max, b + margin)
+    # Definir márgenes alrededor de cada punto de retorno
+    margin = margin_frac * abs(x_turn_pos - x_turn_neg)  # proporcional a la distancia entre ellos
+    margin = max(margin, 0.05 * (x_max - x_min))  # margen mínimo absoluto
 
-    x_focus = lo + (hi - lo) * torch.rand(n_focus, 1, device=device, dtype=dtype)
+    interval1 = (max(x_min, x_turn_neg - margin), min(x_max, x_turn_neg + margin))
+    interval2 = (max(x_min, x_turn_pos - margin), min(x_max, x_turn_pos + margin))
 
-    # tiempos: mezcla uniforme + sesgo a t~0
+    # Generar puntos enfocados: mitad en cada intervalo
+    n_half = n_focus // 2
+    n_extra = n_focus - 2 * n_half  # por si n_focus es impar
+
+    x_focus_list = []
+    if interval1[1] > interval1[0]:
+        x1 = interval1[0] + (interval1[1] - interval1[0]) * torch.rand(n_half + n_extra, 1, device=device, dtype=dtype)
+        x_focus_list.append(x1)
+    if interval2[1] > interval2[0]:
+        x2 = interval2[0] + (interval2[1] - interval2[0]) * torch.rand(n_half, 1, device=device, dtype=dtype)
+        x_focus_list.append(x2)
+
+    if not x_focus_list:
+        return t_f, x_f
+
+    x_focus = torch.cat(x_focus_list, dim=0)[:n_focus]  # asegurar tamaño exacto
+
+    # Tiempos: igual que en la versión original (sesgo a t=0)
     t_uniform = torch.rand(n_focus, 1, device=device, dtype=dtype)
     t_bias = torch.rand(n_focus, 1, device=device, dtype=dtype) ** 2
     t_mix = 0.5 * t_uniform + 0.5 * t_bias
     t_focus = t_mix * float(eq_params["T"])
 
+    # Reemplazar aleatoriamente puntos existentes
     idx = torch.randperm(N, device=device)[:n_focus]
     t_f = t_f.clone()
     x_f = x_f.clone()
@@ -137,8 +165,6 @@ def train(model, N_f=7000, N_b=500, N_0=500):
 
     # optimizer
 
-    for param in model.hidden.parameters():
-        param.requires_grad = False
 
     lr = float(args.get("lr", 1e-3))
     opt = Adam(filter(lambda p: p.requires_grad, model.parameters()), lr=lr)
@@ -229,10 +255,10 @@ def train(model, N_f=7000, N_b=500, N_0=500):
         t_f, x_f, t_b, x_b, t_0, x_0 = _to_device_dtype(t_f, x_f, t_b, x_b, t_0, x_0, device=device, dtype=dtype)
 
         # focus en barrera
-        if ex == "barrier":
+        if ex == "ho":
             focus_frac = float(args.get("focus_frac", 0.45))
             margin_frac = float(args.get("focus_margin_frac", 0.30))
-            t_f, x_f = _augment_barrier_focus_points(eq_params, device, dtype, t_f, x_f,
+            t_f, x_f = _augment_harmonic_turning_points(eq_params, device, dtype, t_f, x_f,
                                                      focus_frac=focus_frac, margin_frac=margin_frac)
 
         # IC exacta
@@ -360,8 +386,8 @@ def train(model, N_f=7000, N_b=500, N_0=500):
         (t_f, x_f), (t_b, x_b), (t_0, x_0) = problem["sample"](N_f, N_b, N_0)
         t_f, x_f, t_b, x_b, t_0, x_0 = _to_device_dtype(t_f, x_f, t_b, x_b, t_0, x_0, device=device, dtype=dtype)
 
-        if ex == "barrier":
-            t_f, x_f = _augment_barrier_focus_points(
+        if ex == "ho":
+            t_f, x_f = _augment_harmonic_turning_points(
                 eq_params, device, dtype, t_f, x_f,
                 focus_frac=float(args.get("focus_frac", 0.45)),
                 margin_frac=float(args.get("focus_margin_frac", 0.30)),
